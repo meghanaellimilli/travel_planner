@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripCraft – Travel Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo">✈️ TripCraft</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="trips" onclick="switchTab('trips', this)">🗺️ My Trips</button>
+      <button class="nav-btn" data-tab="budget" onclick="switchTab('budget', this)">💰 Budget Overview</button>
+    </nav>
+
+    <div class="sidebar-section-label">DESTINATIONS</div>
+    <div class="destination-list" id="destinationList"></div>
+
+    <button class="add-dest-btn" onclick="openModal()">+ Add Destination</button>
+
+    <div class="sidebar-summary">
+      <div class="summary-row"><span>Total Budget</span><span class="summary-val" id="totalBudget">$0</span></div>
+      <div class="summary-row"><span>Total Spent</span><span class="summary-val spent" id="totalSpent">$0</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TRIPS TAB -->
+    <div id="tab-trips" class="tab-pane active">
+      <div id="tripView"></div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">🌍</div>
+        <h2>No trips yet</h2>
+        <p>Add your first destination to get started!</p>
+        <button class="btn-primary" onclick="openModal()">Add Destination</button>
+      </div>
+    </div>
+
+    <!-- BUDGET TAB -->
+    <div id="tab-budget" class="tab-pane" style="display:none;">
+      <div id="budgetOverview"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD DESTINATION MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Destination</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="emoji-picker" id="emojiPicker"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City / Destination *</label>
+          <input id="newName" placeholder="e.g. Tokyo" />
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input id="newCountry" placeholder="e.g. Japan" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Date</label>
+          <input id="newStart" type="date" />
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input id="newEnd" type="date" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="addDestination()">Add Trip</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
